@@ -1,0 +1,10 @@
+{
+  "challenge_id": "general-log-parser-01",
+  "title": "Log Parser",
+  "description": "access.log contains many lines. Find the one request that leaks the flag.",
+  "category": "general",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "challenge_id": "general-data-transform-01",
+  "title": "Data Transform",
+  "description": "data.json contains ASCII codes for the flag. Write a small script to convert them to characters.",
+  "category": "general",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy"
+  }
+}

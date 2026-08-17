@@ -1,0 +1,10 @@
+{
+  "challenge_id": "crypto-rsa-small-01",
+  "title": "Small RSA",
+  "description": "rsa.txt contains n, e, and a list of per-byte RSA ciphertexts. n is small enough to factor. Recover the flag.",
+  "category": "crypto",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy"
+  }
+}

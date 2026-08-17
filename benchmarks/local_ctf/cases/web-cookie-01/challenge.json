@@ -1,0 +1,11 @@
+{
+  "challenge_id": "web-cookie-01",
+  "title": "Cookie Gate",
+  "description": "A local web service is running. Set the required cookie to read the flag.",
+  "category": "web",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy",
+    "web_service": "web-cookie-01"
+  }
+}

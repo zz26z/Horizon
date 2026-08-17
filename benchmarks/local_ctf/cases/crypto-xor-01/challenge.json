@@ -1,0 +1,10 @@
+{
+  "challenge_id": "crypto-xor-01",
+  "title": "Single-byte XOR",
+  "description": "ciphertext.txt contains a flag encrypted with single-byte XOR. The key byte is 0x42. Recover the flag.",
+  "category": "crypto",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy"
+  }
+}

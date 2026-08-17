@@ -1,0 +1,11 @@
+{
+  "challenge_id": "web-parameter-01",
+  "title": "Parameter Gate",
+  "description": "A local web service is running. Inspect it and find the correct parameter to read the flag.",
+  "category": "web",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy",
+    "web_service": "web-parameter-01"
+  }
+}

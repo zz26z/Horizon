@@ -1,0 +1,10 @@
+{
+  "challenge_id": "misc-archive-01",
+  "title": "Encoded Archive",
+  "description": "archive.b64 is a base64-encoded zip archive. Decode it, extract it, and read the flag file.",
+  "category": "misc",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy"
+  }
+}

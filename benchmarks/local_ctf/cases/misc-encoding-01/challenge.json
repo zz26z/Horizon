@@ -1,0 +1,10 @@
+{
+  "challenge_id": "misc-encoding-01",
+  "title": "Double Encoding",
+  "description": "encoded.txt contains the flag encoded with base64 twice. Decode it to recover the flag.",
+  "category": "misc",
+  "flag_pattern": "flag\\{[a-z0-9_]+\\}",
+  "metadata": {
+    "difficulty": "easy"
+  }
+}
