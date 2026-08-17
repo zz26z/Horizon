@@ -83,6 +83,11 @@ class DockerSandbox:
     challenge_dir: str
     memory_limit: str = "16g"
     workspace_dir: str = ""
+    cpu_limit: int = 2
+    capabilities: list[str] | None = None
+    security_opts: list[str] | None = None
+    devices: list[dict[str, str]] | None = None
+    workspace_root: str | None = None
     _container: Any = field(default=None, repr=False)
     _docker: Any = field(default=None, repr=False)
     _lock: asyncio.Lock = field(default_factory=asyncio.Lock)
@@ -111,7 +116,15 @@ class DockerSandbox:
         async with sem:
             self._docker = aiodocker.Docker()
 
-            self.workspace_dir = tempfile.mkdtemp(prefix="ctf-workspace-")
+            if self.workspace_root:
+                workspace_root = Path(self.workspace_root)
+                workspace_root.mkdir(parents=True, exist_ok=True)
+                challenge_slug = Path(self.challenge_dir).resolve().name or "challenge"
+                workspace = workspace_root / challenge_slug / "workspace"
+                workspace.mkdir(parents=True, exist_ok=True)
+                self.workspace_dir = str(workspace)
+            else:
+                self.workspace_dir = tempfile.mkdtemp(prefix="ctf-workspace-")
 
             challenge_root = Path(self.challenge_dir).resolve()
             distfiles = str(challenge_root / "distfiles")
@@ -123,6 +136,28 @@ class DockerSandbox:
             if Path(meta_yml).exists():
                 binds.append(f"{meta_yml}:/challenge/metadata.yml:ro")
 
+            capabilities = (
+                self.capabilities
+                if self.capabilities is not None
+                else ["SYS_ADMIN", "SYS_PTRACE"]
+            )
+            security_opts = (
+                self.security_opts
+                if self.security_opts is not None
+                else ["seccomp=unconfined"]
+            )
+            devices = (
+                self.devices
+                if self.devices is not None
+                else [
+                    {
+                        "PathOnHost": "/dev/loop-control",
+                        "PathInContainer": "/dev/loop-control",
+                        "CgroupPermissions": "rwm",
+                    }
+                ]
+            )
+
             config = {
                 "Image": self.image,
                 "Cmd": ["sleep", "infinity"],
@@ -132,11 +167,11 @@ class DockerSandbox:
                 "HostConfig": {
                     "Binds": binds,
                     "ExtraHosts": ["host.docker.internal:host-gateway"],
-                    "CapAdd": ["SYS_ADMIN", "SYS_PTRACE"],
-                    "SecurityOpt": ["seccomp=unconfined"],
-                    "Devices": [{"PathOnHost": "/dev/loop-control", "PathInContainer": "/dev/loop-control", "CgroupPermissions": "rwm"}],
+                    "CapAdd": capabilities,
+                    "SecurityOpt": security_opts,
+                    "Devices": devices,
                     "Memory": self._parse_memory_limit(),
-                    "NanoCpus": int(2 * 1e9),
+                    "NanoCpus": int(self.cpu_limit * 1e9),
                 },
             }
 
