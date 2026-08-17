@@ -17,6 +17,10 @@ class ProviderToolCall:
 class ProviderResponse:
     text: str | None = None
     tool_call: ProviderToolCall | None = None
+    usage: dict[str, int] | None = None
+    latency_ms: float | None = None
+    model: str | None = None
+    finish_reason: str | None = None
 
 
 class Provider(ABC):

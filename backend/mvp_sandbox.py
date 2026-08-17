@@ -125,11 +125,12 @@ class DockerMvpSandbox:
 class SandboxToolExecutor:
     """Maps provider tool requests to safe sandbox shell commands."""
 
-    def __init__(self, sandbox: Sandbox) -> None:
+    def __init__(self, sandbox: Sandbox, default_timeout_s: int = 60) -> None:
         self.sandbox = sandbox
+        self.default_timeout_s = default_timeout_s
 
     def execute(self, name: str, arguments: dict) -> str:
-        timeout_s = int(arguments.get("timeout_s", 60))
+        timeout_s = int(arguments.get("timeout_s", self.default_timeout_s))
         if name == "bash":
             command = str(arguments.get("command", ""))
         elif name == "read_file":
