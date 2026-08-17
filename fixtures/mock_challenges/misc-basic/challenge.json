@@ -1,0 +1,14 @@
+{
+  "challenge_id": "misc-basic",
+  "title": "Misc Basics",
+  "description": "A mock misc challenge used to exercise the offline Platform layer.",
+  "category": "misc",
+  "flag_pattern": "flag\\{[a-z_]+\\}",
+  "attachments": [
+    {
+      "name": "note.txt",
+      "reference": "note.txt"
+    }
+  ],
+  "metadata": {}
+}

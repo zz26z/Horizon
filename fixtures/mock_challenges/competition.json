@@ -1,0 +1,8 @@
+{
+  "competition_id": "mock-competition",
+  "name": "Mock CTF Competition",
+  "flag_pattern": "flag\\{[a-z_]+\\}",
+  "metadata": {
+    "offline": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "challenge_id": "web-basic",
+  "title": "Web Basics",
+  "description": "A mock web challenge used to exercise the offline Platform layer.",
+  "category": "web",
+  "flag_pattern": "flag\\{[a-z_]+\\}",
+  "attachments": [
+    {
+      "name": "note.txt",
+      "reference": "note.txt"
+    }
+  ],
+  "metadata": {}
+}

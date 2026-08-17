@@ -1,0 +1,14 @@
+{
+  "challenge_id": "crypto-basic",
+  "title": "Crypto Basics",
+  "description": "A mock crypto challenge used to exercise the offline Platform layer.",
+  "category": "crypto",
+  "flag_pattern": "flag\\{[a-z_]+\\}",
+  "attachments": [
+    {
+      "name": "note.txt",
+      "reference": "note.txt"
+    }
+  ],
+  "metadata": {}
+}
