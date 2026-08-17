@@ -51,12 +51,19 @@ class SingleSolver:
     tracer: SolverTracer | None = None
 
     def _build_prompt(self) -> str:
+        connection_info = (
+            (self.challenge.environment.connection_info if self.challenge.environment else "")
+            or ""
+        ).strip()
+        attachment_names = [attachment.name for attachment in self.challenge.attachments]
         lines = [
             "You are solving one CTF challenge.",
             f"Challenge: {self.challenge.title}",
             f"Category: {self.classification.category}",
             f"Description: {self.challenge.description or '(none)'}",
             f"Skill guidance:\n{self.skill_text}",
+            f"Service connection: {connection_info or '(none)'}",
+            f"Public files: {', '.join(attachment_names) if attachment_names else '(none)'}",
             "Use tool calls to gather evidence, then produce a final answer.",
         ]
         return "\n\n".join(lines)
